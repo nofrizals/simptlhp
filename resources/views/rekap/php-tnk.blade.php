@@ -19,27 +19,32 @@
 
                 {{-- FILTER --}}
                 <form id="formFilterRekap"
-                    class="grid grid-cols-1 gap-4 border-b border-gray-200 px-6 py-5 md:grid-cols-4 lg:grid-cols-5 dark:border-gray-800">
-                    <div>
-                        <label class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">
+                    class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 border-b border-gray-200 px-4 py-5 sm:px-5 lg:gap-5 lg:px-6 dark:border-gray-800">
+                    {{-- Jenis PHP --}}
+                    <div class="min-w-0">
+                        <label for="id_jenis_php" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">
                             Jenis PHP
                         </label>
                         <select name="id_jenis_php" id="id_jenis_php"
-                            class="dark:bg-dark-900 shadow-theme-xs focus:border-brand-300 focus:ring-brand-500/10 dark:focus:border-brand-800 h-11 w-full appearance-none rounded-lg border border-gray-300 bg-transparent bg-none px-4 py-3 text-sm text-gray-800 placeholder:text-gray-400 focus:ring-3 focus:outline-hidden dark:border-gray-700 dark:bg-gray-900 dark:text-white/90 dark:placeholder:text-white/30">
+                            class="select2 h-11 w-full min-w-0 rounded-lg border border-gray-300 bg-transparent px-3 text-sm text-gray-800 shadow-theme-xs focus:border-brand-300 focus:outline-hidden focus:ring-3 focus:ring-brand-500/10 dark:border-gray-700 dark:bg-gray-900 dark:text-white/90">
                             <option value="" disabled selected>Jenis PHP</option>
                             @foreach ($jenisPhpList as $jenisPhp)
-                                <option value="{{ $jenisPhp->id_jenis_php }}">{{ $jenisPhp->jenis_php }}</option>
+                                <option value="{{ $jenisPhp->id_jenis_php }}">
+                                    {{ $jenisPhp->jenis_php }}
+                                </option>
                             @endforeach
                         </select>
                         <p class="err text-theme-xs text-error-500" id="id_jenis_php_error"></p>
                     </div>
 
-                    <div>
-                        <label class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">
+                    {{-- Tahun Pemeriksaan --}}
+                    <div class="min-w-0">
+                        <label for="tahun_pemeriksaan"
+                            class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">
                             Tahun Pemeriksaan
                         </label>
                         <select name="tahun_pemeriksaan" id="tahun_pemeriksaan"
-                            class="dark:bg-dark-900 shadow-theme-xs focus:border-brand-300 focus:ring-brand-500/10 dark:focus:border-brand-800 h-11 w-full appearance-none rounded-lg border border-gray-300 bg-transparent bg-none px-4 py-3 text-sm text-gray-800 placeholder:text-gray-400 focus:ring-3 focus:outline-hidden dark:border-gray-700 dark:bg-gray-900 dark:text-white/90 dark:placeholder:text-white/30">
+                            class="h-11 w-full min-w-0 rounded-lg border border-gray-300 bg-transparent px-3 text-sm text-gray-800 shadow-theme-xs focus:border-brand-300 focus:outline-hidden focus:ring-3 focus:ring-brand-500/10 dark:border-gray-700 dark:bg-gray-900 dark:text-white/90">
                             <option value="" disabled selected>Tahun</option>
                             <option value="semua">Semua Tahun</option>
                             @foreach ($tahunPemeriksaan as $tahun)
@@ -48,15 +53,17 @@
                         </select>
                         <p class="err text-theme-xs text-error-500" id="tahun_pemeriksaan_error"></p>
                     </div>
-
-                    <div class="md:col-span-2">
-                        <label class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">
+                    {{-- Nama Obrik --}}
+                    <div class="min-w-0">
+                        <label for="kode_unor" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">
                             Nama Obrik
                         </label>
                         <select name="kode_unor" id="kode_unor"
-                            class="select2 dark:bg-dark-900 shadow-theme-xs focus:border-brand-300 focus:ring-brand-500/10 dark:focus:border-brand-800 h-11 w-full appearance-none rounded-lg border border-gray-300 bg-transparent bg-none px-4 py-3 text-sm text-gray-800 placeholder:text-gray-400 focus:ring-3 focus:outline-hidden dark:border-gray-700 dark:bg-gray-900 dark:text-white/90 dark:placeholder:text-white/30">
+                            class="select2 h-11 w-full min-w-0 rounded-lg border border-gray-300 bg-transparent px-3 text-sm text-gray-800 shadow-theme-xs focus:border-brand-300 focus:outline-hidden focus:ring-3 focus:ring-brand-500/10 dark:border-gray-700 dark:bg-gray-900 dark:text-white/90">
                             @if ((string) session('level') === '3')
-                                <option value="{{ session('kode_unor') }}" selected>{{ session('nama_opd') }}</option>
+                                <option value="{{ session('kode_unor') }}" selected>
+                                    {{ session('nama_opd') }}
+                                </option>
                             @else
                                 <option value="semua" selected>Semua Obrik</option>
                                 {{-- Instansi turunan --}}
@@ -65,7 +72,6 @@
                                         {{ strtoupper($vturunan->nama_instansi) }}
                                     </option>
                                 @endforeach
-
                                 {{-- Obrik --}}
                                 @foreach ($obrikList as $vobrik)
                                     <option value="{{ $vobrik->kode_instansi }}">
@@ -77,12 +83,13 @@
                         <p class="err text-theme-xs text-error-500" id="kode_unor_error"></p>
                     </div>
 
-                    {{-- Disembunyikan sementara, mengikuti perilaku CI lama --}}
+                    {{-- Status kasus --}}
                     <input type="hidden" name="status_kasus" id="status_kasus" value="semua">
 
-                    <div class="flex items-end">
+                    {{-- Tombol Cari --}}
+                    <div class="flex min-w-0 items-end">
                         <button type="submit" id="filterBtn"
-                            class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand-500 px-5 py-2.5 text-sm font-medium text-white hover:bg-brand-600 disabled:cursor-not-allowed disabled:bg-gray-400">
+                            class="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-brand-500 px-5 text-sm font-medium text-white transition-colors hover:bg-brand-600 focus:outline-hidden focus:ring-3 focus:ring-brand-500/20 disabled:cursor-not-allowed disabled:bg-gray-400">
                             Cari
                         </button>
                     </div>
@@ -195,8 +202,6 @@
                     status_kasus: $('#status_kasus').val(),
                 };
             }
-
-            // $('.select2').select2();
 
             $('#kode_unor').select2({
                 width: '100%',
