@@ -25,6 +25,8 @@
                                 PELAKSANAAN</th>
                             <th class="border border-gray-300 px-2 py-1 dark:border-gray-700" rowspan="3">NOMOR LHP
                             </th>
+                            <th class="border border-gray-300 px-2 py-1 dark:border-gray-700" rowspan="3">NAMA OBRIK
+                            </th>
                             <th class="border border-gray-300 px-2 py-1 dark:border-gray-700" rowspan="3">TAHUN
                                 PEMERIKSAAN</th>
                             <th class="border border-gray-300 px-2 py-1 dark:border-gray-700" colspan="2">JUMLAH</th>
@@ -104,6 +106,8 @@
                                     {{ $data['waktuPelaksanaan'] }}</td>
                                 <td class="border border-gray-300 px-2 py-1 dark:border-gray-700">
                                     {{ $data['nomorLhp'] }}</td>
+                                <td class="border border-gray-300 px-2 py-1 text-center dark:border-gray-700">
+                                    {{ $data['namaObrik'] }}</td>
                                 <td class="border border-gray-300 px-2 py-1 text-center dark:border-gray-700">
                                     {{ $data['tahun'] }}</td>
                                 <td class="border border-gray-300 px-2 py-1 text-center dark:border-gray-700">
