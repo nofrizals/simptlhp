@@ -144,7 +144,7 @@ final class RekapPertahunExport implements FromArray, WithEvents, WithTitle
         $this->writeDataRow($sheet, $row, null, $totals);
         $sheet->getStyle('A' . $row . ':' . $lastCol . $row)->applyFromArray($bold);
 
-        $sheet->getStyle("A4:{$lastCol}{$row}")->getBorders()->applyFromArray($border);
+        $sheet->getStyle("A4:{$lastCol}{$row}")->applyFromArray($border);
 
         foreach (range('A', 'Z') as $col) {
             $sheet->getColumnDimension($col)->setAutoSize(true);

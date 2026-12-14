@@ -177,7 +177,7 @@ final class RekapApbkamExport implements FromArray, WithEvents, WithTitle
         $this->writeTotalsRow($sheet, $row, $report['grandTotal']);
         $sheet->getStyle('A' . $row . ':' . $lastCol . $row)->applyFromArray($bold);
 
-        $sheet->getStyle("A4:{$lastCol}{$row}")->getBorders()->applyFromArray($border);
+        $sheet->getStyle("A4:{$lastCol}{$row}")->applyFromArray($border);
 
         foreach (range('A', 'Z') as $col) {
             $sheet->getColumnDimension($col)->setAutoSize(true);
