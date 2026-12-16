@@ -53,10 +53,31 @@ final class RekapController extends Controller
     public function data(FilterRekapRequest $request): JsonResponse
     {
         $filters = $request->validated();
+        // $query = Kasus::query()
+        //     ->with(['jenis_php', 'instansi'])
+        //     ->whereNull('deleted_by')
+        //     ->where('id_jenis_php', $filters['id_jenis_php']);
+
         $query = Kasus::query()
             ->with(['jenis_php', 'instansi'])
-            ->whereNull('deleted_by')
-            ->where('id_jenis_php', $filters['id_jenis_php']);
+            ->whereNull('deleted_by');
+
+        // Filter berdasarkan jenis PHP
+        if ((int) $filters['id_jenis_php'] === 6) {
+
+            // Gabungan PHP reguler, kinerja/ketaatan
+            $query->whereIn('id_jenis_php', [1, 4, 6]);
+        } elseif ((int) $filters['id_jenis_php'] === 7) {
+
+            // TGR: semua jenis PHP yang memiliki kerugian daerah
+            $query->whereHas('temuans', function ($q) {
+                $q->where('besaran_kerugian2', '>', 0);
+            });
+        } else {
+
+            // Jenis PHP lainnya
+            $query->where('id_jenis_php', $filters['id_jenis_php']);
+        }
 
         if ($filters['tahun_pemeriksaan'] !== 'semua') {
             $query->where('tahun_pemeriksaan', $filters['tahun_pemeriksaan']);
