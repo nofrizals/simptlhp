@@ -30,11 +30,11 @@ final class RekapTnkReportBuilder
      *     namaObrik: string,
      * }
      */
-    public function build(Kasus $kasus): array
+    public function build(Kasus $kasus, ?int $idJenisPhp = null): array
     {
         $kasus->loadMissing(['instansi', 'jenis_php']);
 
-        $isTgr = (int) $kasus->id_jenis_php === 7;
+        $isTgr = (int) $idJenisPhp === 7;
 
         $temuanCount = Temuan::query()
             ->active()

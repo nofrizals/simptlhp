@@ -394,7 +394,9 @@
 
             $(document).on('click', '.btn-cetak-tnk', function() {
                 let idKasus = $(this).data('id');
-                let url = URL.cetakTnk.replace('__ID__', idKasus);
+                let idJenisPhp = $('#id_jenis_php').val();
+                let url = URL.cetakTnk.replace('__ID__', idKasus) + '?id_jenis_php=' + idJenisPhp;
+
 
                 $('#lembarRekap').html(
                     '<div class="flex items-center justify-center py-10"><span class="w-8 h-8 border-4 border-brand-500 border-t-transparent rounded-full animate-spin"></span></div>'

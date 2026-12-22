@@ -151,9 +151,12 @@ final class RekapController extends Controller
         ]);
     }
 
-    public function cetakTnk(Kasus $kasus): View
+    public function cetakTnk(Request $request, Kasus $kasus): View
     {
-        $report = $this->tnkReportBuilder->build($kasus);
+        $idJenisPhp = $request->query('id_jenis_php')
+            ? (int) $request->query('id_jenis_php')
+            : null;
+        $report = $this->tnkReportBuilder->build($kasus, $idJenisPhp);
 
         return view('rekap.partials.cetak-tnk', [
             'kasus'            => $kasus,
