@@ -26,6 +26,7 @@ use Carbon\Carbon;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Yajra\DataTables\Facades\DataTables;
@@ -53,11 +54,6 @@ final class RekapController extends Controller
     public function data(FilterRekapRequest $request): JsonResponse
     {
         $filters = $request->validated();
-        // $query = Kasus::query()
-        //     ->with(['jenis_php', 'instansi'])
-        //     ->whereNull('deleted_by')
-        //     ->where('id_jenis_php', $filters['id_jenis_php']);
-
         $query = Kasus::query()
             ->with(['jenis_php', 'instansi'])
             ->whereNull('deleted_by');
@@ -137,9 +133,13 @@ final class RekapController extends Controller
             ->toJson();
     }
 
-    public function cetakPhp(Kasus $kasus): View
+    public function cetakPhp(Request $request, Kasus $kasus): View
     {
-        $report = $this->phpReportBuilder->build($kasus);
+        $idJenisPhp = $request->query('id_jenis_php')
+            ? (int) $request->query('id_jenis_php')
+            : null;
+
+        $report = $this->phpReportBuilder->build($kasus, $idJenisPhp);
 
         return view('rekap.partials.cetak-php', [
             'kasus'     => $kasus,
