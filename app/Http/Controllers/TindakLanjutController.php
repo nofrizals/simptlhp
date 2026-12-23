@@ -95,11 +95,18 @@ class TindakLanjutController extends Controller
                 $status = $value->deleted_by === null
                     ? '<span class="inline-flex items-center rounded-full border border-green-200 bg-green-100 dark:bg-green-500 px-3 py-1 text-xs font-medium text-green-700 dark:text-white/90">Aktif</span>'
                     : '<span class="inline-flex items-center rounded-full border border-red-200 bg-red-100 dark:bg-red-500 px-3 py-1 text-xs font-medium text-red-700 dark:text-white/90">Tidak Aktif</span>';
+                if ((int) session('is_simak') === 1) {
+                    $createdBy = $value->createdBy->nama_pegawai ?? '-';
+                    $editedBy  = $value->editedBy->nama_pegawai ?? '-';
+                } else {
+                    $createdBy = $value->createdByRoot->nama_pegawai ?? '-';
+                    $editedBy  = $value->editedByRoot->nama_pegawai ?? '-';
+                }
                 if ($value->edited_by) {
-                    $log = '<span class="text-gray-600 dark:text-white/90">Diedit oleh <strong>' . e($value->editedBy->nama_pegawai ?? $value->edited_by) . '</strong><br>'
+                    $log = '<span class="text-gray-600 dark:text-white/90">Diedit oleh <strong>' . e($editedBy) . '</strong><br>'
                         . optional(Carbon::parse($value->edited_at ?? '-'))->translatedFormat('d F Y') . '</span>';
                 } else {
-                    $log = '<span class="text-gray-600 dark:text-white/90">Ditambah oleh <strong>' . e($value->createdBy->nama_pegawai ?? $value->created_by) . '</strong><br>'
+                    $log = '<span class="text-gray-600 dark:text-white/90">Ditambah oleh <strong>' . e($createdBy) . '</strong><br>'
                         . optional(Carbon::parse($value->created_at ?? '-'))->translatedFormat('d F Y') . '</span>';
                 }
                 return $status . '<br>' . $log;
@@ -295,7 +302,9 @@ class TindakLanjutController extends Controller
                 $temuanRow = Tindaklanjut::where('id_rekomendasi', $validated['id_rekomendasi'])->findOrFail($currentId);
                 $idStatus = (int) $validated['id_status'];
                 $now = now();
-                $pegawai = (string) session('id_pegawai');
+                $pegawai = ((int) session('is_simak') === 1)
+                    ? (session('nip_baru') ?? session('id_pegawai'))
+                    : session('id_user');
                 $dataTindaklanjut = $validated;
                 if ($idStatus === 1) {
                     $dataTindaklanjut['id_status'] = null;
@@ -337,7 +346,9 @@ class TindakLanjutController extends Controller
                 return $temuanRow;
             }
             $idStatus = (int) $validated['id_status'];
-            $pegawai = (string) session('id_pegawai');
+            $pegawai = ((int) session('is_simak') === 1)
+                ? (session('nip_baru') ?? session('id_pegawai'))
+                : session('id_user');
             $now = now();
 
             $dataTindaklanjut = $validated;
@@ -504,9 +515,12 @@ class TindakLanjutController extends Controller
 
         DB::beginTransaction();
         try {
+            $createdBy = ((int) session('is_simak') === 1)
+                ? (session('nip_baru') ?? session('id_pegawai'))
+                : session('id_user');
             $data['file_bukti'] = $request->file('bukti_pembayaran')->store('bukti_pembayaran', 'public');
             $data['id_tindak_lanjut'] = $id_tindak_lanjut;
-            $data['created_by'] = session('id_pegawai');
+            $data['created_by'] = $createdBy;
             $data['created_at']         = now();
             $buktiPembayaran = Pembayaran::create($data);
 
