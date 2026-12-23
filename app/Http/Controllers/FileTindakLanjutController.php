@@ -33,8 +33,13 @@ class FileTindakLanjutController extends Controller
                 $status = $value->deleted_by === null
                     ? '<span class="inline-flex items-center rounded-full border border-green-200 bg-green-100 dark:bg-green-500 px-3 py-1 text-xs font-medium text-green-700 dark:text-white/90">Aktif</span>'
                     : '<span class="inline-flex items-center rounded-full border border-red-200 bg-red-100 dark:bg-red-500 px-3 py-1 text-xs font-medium text-red-700 dark:text-white/90">Tidak Aktif</span>';
+                if ((int) session('is_simak') === 1) {
+                    $nama = $value->createdBy->nama_pegawai ?? '-';
+                } else {
+                    $nama = $value->createdByRoot->nama_pegawai ?? '-';
+                }
                 $log = '<span class="text-gray-600 dark:text-white/90">Ditambah oleh <strong>' . e(
-                    $value->created_by == 1 ? 'Admin Inspektorat' : $value->createdBy->nama_pegawai
+                    $value->created_by == 1 ? 'Admin Inspektorat' : $nama
                 ) . '</strong><br>'
                     . optional(Carbon::parse($value->created_at ?? '-'))->translatedFormat('d F Y') . '</span>';
 
@@ -79,10 +84,13 @@ class FileTindakLanjutController extends Controller
             foreach ($request->file('file') as $file) {
                 $path = $file->store('multiple_upload', 'public');
                 $uploadedFiles[] = $path;
+                $createdBy = ((int) session('is_simak') === 1)
+                    ? (session('nip_baru') ?? session('id_pegawai'))
+                    : session('id_user');
                 FileTindakLanjut::create([
                     'id_tindak_lanjut' => $id_tindak_lanjut,
                     'file'             => $path,
-                    'created_by'       => session('id_pegawai'),
+                    'created_by'       => $createdBy,
                     'created_at'       => now(),
                 ]);
             }

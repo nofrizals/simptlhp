@@ -60,11 +60,12 @@ class AuthService
         $sessionId = (string) Str::uuid();
 
         // 6. Set semua session data
-        $nip = ((int) $data['simak'] === 1) ? ($data['nip_baru'] ?? $data['id_pegawai']) : $data['id_pegawai'];
+        $nip = ((int) $data['simak'] === 1) ? ($data['nip_baru'] ?? $data['id_pegawai']) : $data['id_user'];
         session([
             'nip'        => $identifier,
             'nama'       => $data['nama_pegawai'] ?? null,
             'id_pegawai' => $data['id_pegawai'],
+            'id_user'    => $data['id_user'],
             'level'      => $data['tingkatan_level'],
             'kode_unor'  => $data['unor_root'],
             'nama_opd'   => $namaOpd,
