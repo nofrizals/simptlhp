@@ -2,18 +2,18 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\FileTindakLanjut;
 use Carbon\Carbon;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use App\Models\FileTindakLanjut;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Facades\Validator;
 use Yajra\DataTables\Facades\DataTables;
+use Illuminate\Support\Facades\Validator;
 
 class FileTindakLanjutController extends Controller
 {
-    public function ajaxUploadFile(Request $request, $id_tindak_lanjut): JsonResponse
+    public function ajaxUploadFile($id_tindak_lanjut): JsonResponse
     {
         $data = FileTindakLanjut::query()
             ->where('id_tindak_lanjut', $id_tindak_lanjut)
@@ -33,11 +33,7 @@ class FileTindakLanjutController extends Controller
                 $status = $value->deleted_by === null
                     ? '<span class="inline-flex items-center rounded-full border border-green-200 bg-green-100 dark:bg-green-500 px-3 py-1 text-xs font-medium text-green-700 dark:text-white/90">Aktif</span>'
                     : '<span class="inline-flex items-center rounded-full border border-red-200 bg-red-100 dark:bg-red-500 px-3 py-1 text-xs font-medium text-red-700 dark:text-white/90">Tidak Aktif</span>';
-                if ((int) session('is_simak') === 1) {
-                    $nama = $value->createdBy->nama_pegawai ?? '-';
-                } else {
-                    $nama = $value->createdByRoot->nama_pegawai ?? '-';
-                }
+                $nama = isset($value->createdByRoot->nama_pegawai) ? ucwords($value->createdByRoot->nama_pegawai) : (isset($value->createdBy->nama_pegawai) ? ucwords($value->createdBy->nama_pegawai) : '-');
                 $log = '<span class="text-gray-600 dark:text-white/90">Ditambah oleh <strong>' . e(
                     $value->created_by == 1 ? 'Admin Inspektorat' : $nama
                 ) . '</strong><br>'

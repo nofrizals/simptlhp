@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\Validator;
 
 class TindakLanjutController extends Controller
 {
-    public function ajaxData(Request $request, Rekomendasi $rekomendasi): JsonResponse
+    public function ajaxData(Rekomendasi $rekomendasi): JsonResponse
     {
         $idKasus = $rekomendasi->temuan()->value('id_kasus');
         $hasRejectNote = VerifikasiSsr::query()
@@ -95,13 +95,8 @@ class TindakLanjutController extends Controller
                 $status = $value->deleted_by === null
                     ? '<span class="inline-flex items-center rounded-full border border-green-200 bg-green-100 dark:bg-green-500 px-3 py-1 text-xs font-medium text-green-700 dark:text-white/90">Aktif</span>'
                     : '<span class="inline-flex items-center rounded-full border border-red-200 bg-red-100 dark:bg-red-500 px-3 py-1 text-xs font-medium text-red-700 dark:text-white/90">Tidak Aktif</span>';
-                if ((int) session('is_simak') === 1) {
-                    $createdBy = $value->createdBy->nama_pegawai ?? '-';
-                    $editedBy  = $value->editedBy->nama_pegawai ?? '-';
-                } else {
-                    $createdBy = $value->createdByRoot->nama_pegawai ?? '-';
-                    $editedBy  = $value->editedByRoot->nama_pegawai ?? '-';
-                }
+                $createdBy = isset($value->createdByRoot->nama_pegawai) ? ucwords($value->createdByRoot->nama_pegawai) : (isset($value->createdBy->nama_pegawai) ? ucwords($value->createdBy->nama_pegawai) : '-');
+                $editedBy = isset($value->editedByRoot->nama_pegawai) ? ucwords($value->editedByRoot->nama_pegawai) : (isset($value->editedBy->nama_pegawai) ? ucwords($value->editedBy->nama_pegawai) : '-');
                 if ($value->edited_by) {
                     $log = '<span class="text-gray-600 dark:text-white/90">Diedit oleh <strong>' . e($editedBy) . '</strong><br>'
                         . optional(Carbon::parse($value->edited_at ?? '-'))->translatedFormat('d F Y') . '</span>';
