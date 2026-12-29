@@ -285,7 +285,7 @@ class KasusController extends Controller
             'nomor_lhp'             => $validated['nomor_lhp'],
             'tanggal_lhp'           => $validated['tanggal_lhp']
         ];
-
+        $pegawai = ((int) session('is_simak') === 1) ? (session('nip_baru') ?? session('id_pegawai')) : session('id_user');
         if ($request->id) {
             $kasus = Kasus::find($request->id);
             if (!$kasus) {
@@ -295,13 +295,13 @@ class KasusController extends Controller
                 ]);
             }
             $data['spt']        = $request->nomor_spt . "\n" . Carbon::parse($request->tanggal_spt)->translatedFormat('d F Y');
-            $data['edited_by']  = (string) session('id_pegawai');
+            $data['edited_by']  = $pegawai;
             $data['edited_at'] = now();
             $kasus->update($data);
             $message = 'Data berhasil diupdate';
         } else {
             $data['spt']        = $validated['nomor_spt'] . "\n" . Carbon::parse($validated['tanggal_spt'])->translatedFormat('d F Y');
-            $data['created_by'] = (string) session('id_pegawai');
+            $data['created_by'] = $pegawai;
             $data['created_at'] = now();
             $kasus = Kasus::create($data);
             $message = 'Data berhasil ditambahkan';
