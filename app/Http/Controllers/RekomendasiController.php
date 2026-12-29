@@ -59,11 +59,13 @@ class RekomendasiController extends Controller
                 return '<span class="dark:text-white/90">' . Carbon::parse($value->created_at ?? '-')->translatedFormat('d F Y') . '</span>';
             })
             ->addColumn('log', function (Rekomendasi $value): string {
+                $createdBy = isset($value->createdByRoot->nama_pegawai) ? ucwords($value->createdByRoot->nama_pegawai) : (isset($value->createdBy->nama_pegawai) ? ucwords($value->createdBy->nama_pegawai) : '-');
+                $editedBy = isset($value->editedByRoot->nama_pegawai) ? ucwords($value->editedByRoot->nama_pegawai) : (isset($value->editedBy->nama_pegawai) ? ucwords($value->editedBy->nama_pegawai) : '-');
                 if ($value->edited_by) {
-                    return '<span class="text-gray-600 dark:text-white/90">Diedit oleh <strong>' . e($value->editedBy->nama_pegawai ?? $value->edited_by) . '</strong><br>'
+                    return '<span class="text-gray-600 dark:text-white/90">Diedit oleh <strong>' . e($editedBy) . '</strong><br>'
                         . optional(Carbon::parse($value->edited_at ?? '-'))->translatedFormat('d F Y') . '</span>';
                 }
-                return '<span class="text-gray-600 dark:text-white/90">Ditambah oleh <strong>' . e($value->createdBy->nama_pegawai ?? $value->created_by) . '</strong><br>'
+                return '<span class="text-gray-600 dark:text-white/90">Ditambah oleh <strong>' . e($createdBy) . '</strong><br>'
                     . optional(Carbon::parse($value->created_at ?? '-'))->translatedFormat('d F Y') . '</span>';
             })
             ->addColumn('action', function (Rekomendasi $value): string {
@@ -109,10 +111,11 @@ class RekomendasiController extends Controller
 
         $validated = $validator->safe()->except('id');
         $validated['id_temuan'] = $temuan->id_temuan;
+        $pegawai = ((int) session('is_simak') === 1) ? (session('nip_baru') ?? session('id_pegawai')) : session('id_user');
         if ($request->filled('id')) {
             $temuan = Rekomendasi::where('id_temuan', $temuan->id_temuan)
                 ->findOrFail($request->integer('id'));
-            $validated['edited_by'] = (string) session('id_pegawai');
+            $validated['edited_by'] = $pegawai;
             $validated['edited_at'] = now();
             $temuan->update($validated);
             $message = 'Data berhasil diupdate';
@@ -123,7 +126,7 @@ class RekomendasiController extends Controller
                     $query->where('id_temuan', $idTemuan);
                 })
                 ->first();
-            $validated['created_by'] = (string) session('id_pegawai');
+            $validated['created_by'] = $pegawai;
             $validated['created_at'] = now();
             $kasus->selesai             = '0';
             $kasus->save();

@@ -2,8 +2,8 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Rekomendasi extends Model
@@ -67,5 +67,15 @@ class Rekomendasi extends Model
     public function editedBy()
     {
         return $this->belongsTo(PegawaiSimak::class, 'edited_by', 'id_pegawai');
+    }
+
+    public function createdByRoot()
+    {
+        return $this->belongsTo(User::class, 'created_by', 'id_user');
+    }
+
+    public function editedByRoot()
+    {
+        return $this->belongsTo(User::class, 'edited_by', 'id_user');
     }
 }
