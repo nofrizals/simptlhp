@@ -79,12 +79,14 @@ class TemuanController extends Controller
                 return '<span class="dark:text-white/90">Rp ' . number_format((float) $value->besaran_kerugian4, 0, ',', '.') . '</span>';
             })
             ->addColumn('log', function (Temuan $value): string {
+                $createdBy = isset($value->createdByRoot->nama_pegawai) ? ucwords($value->createdByRoot->nama_pegawai) : (isset($value->createdBy->nama_pegawai) ? ucwords($value->createdBy->nama_pegawai) : '-');
+                $editedBy = isset($value->editedByRoot->nama_pegawai) ? ucwords($value->editedByRoot->nama_pegawai) : (isset($value->editedBy->nama_pegawai) ? ucwords($value->editedBy->nama_pegawai) : '-');
                 if ($value->edited_by) {
-                    return '<span class="text-gray-600 dark:text-white/90">Diedit oleh <strong>' . e($value->editedBy->nama_pegawai ?? $value->edited_by) . '</strong><br>'
+                    return '<span class="text-gray-600 dark:text-white/90">Diedit oleh <strong>' . e($editedBy) . '</strong><br>'
                         . optional(Carbon::parse($value->edited_at ?? '-'))->translatedFormat('d F Y') . '</span>';
                 }
 
-                return '<span class="text-gray-600 dark:text-white/90">Ditambah oleh <strong>' . e($value->createdBy->nama_pegawai ?? $value->created_by) . '</strong><br>'
+                return '<span class="text-gray-600 dark:text-white/90">Ditambah oleh <strong>' . e($createdBy) . '</strong><br>'
                     . optional(Carbon::parse($value->created_at ?? '-'))->translatedFormat('d F Y') . '</span>';
             })
             ->addColumn('action', function (Temuan $value): string {
@@ -151,16 +153,16 @@ class TemuanController extends Controller
                 $validated['besaran_kerugian' . $suffix] = 0;
             }
         }
-
+        $pegawai = ((int) session('is_simak') === 1) ? (session('nip_baru') ?? session('id_pegawai')) : session('id_user');
         if ($request->filled('id')) {
             $temuan = Temuan::where('id_kasus', $kasus->id_kasus)
                 ->findOrFail($request->integer('id'));
-            $validated['edited_by'] = (string) session('id_pegawai');
+            $validated['edited_by'] = $pegawai;
             $validated['edited_at'] = now();
             $temuan->update($validated);
             $message = 'Data berhasil diupdate';
         } else {
-            $validated['created_by'] = (string) session('id_pegawai');
+            $validated['created_by'] = $pegawai;
             $validated['created_at'] = now();
             $temuan = Temuan::create($validated);
             $kasus->selesai             = '0';
