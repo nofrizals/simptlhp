@@ -32,11 +32,13 @@ class PeraturanController extends Controller
                 return '<span class="dark:text-white/90">' . $value->file ?? '-' . '</span>';
             })
             ->addColumn('status', function ($value): string {
+                $createdBy = isset($value->createdByRoot->nama_pegawai) ? ucwords($value->createdByRoot->nama_pegawai) : (isset($value->createdBy->nama_pegawai) ? ucwords($value->createdBy->nama_pegawai) : '-');
+                $editedBy = isset($value->editedByRoot->nama_pegawai) ? ucwords($value->editedByRoot->nama_pegawai) : (isset($value->editedBy->nama_pegawai) ? ucwords($value->editedBy->nama_pegawai) : '-');
                 if ($value->edited_by) {
-                    return '<span class="dark:text-white/90">Diedit oleh <strong>' . e($value->editedBy->nama_pegawai ?? 'Admin Infokom') . '</strong><br>'
+                    return '<span class="dark:text-white/90">Diedit oleh <strong>' . e($editedBy ?? 'Admin Infokom') . '</strong><br>'
                         . optional(Carbon::parse($value->edited_at ?? '-'))->translatedFormat('d F Y') . '</span>';
                 } else {
-                    return '<span class="dark:text-white/90">Ditambah oleh <strong>' . e($value->createdBy->nama_pegawai ?? 'Admin Infokom') . '</strong><br>'
+                    return '<span class="dark:text-white/90">Ditambah oleh <strong>' . e($createdBy ?? 'Admin Infokom') . '</strong><br>'
                         . optional(Carbon::parse($value->created_at ?? '-'))->translatedFormat('d F Y') . '</span>';
                 }
             })
@@ -87,7 +89,7 @@ class PeraturanController extends Controller
             'judul'      => $validated['judul'],
             'keterangan' => $validated['keterangan'],
         ];
-
+        $pegawai = ((int) session('is_simak') === 1) ? (session('nip_baru') ?? session('id_pegawai')) : session('id_user');
         if ($request->id) {
             $peraturan = Peraturan::find($request->id);
             if (!$peraturan) {
@@ -111,7 +113,7 @@ class PeraturanController extends Controller
                     }
                     $data['file'] = $newFile;
                 }
-                $data['edited_by'] = session('id_pegawai');
+                $data['edited_by'] = $pegawai;
                 $data['edited_at'] = now();
                 $peraturan->update($data);
                 DB::commit();
@@ -149,7 +151,7 @@ class PeraturanController extends Controller
                 throw new \Exception('Gagal menyimpan file.');
             }
             $data['file'] = $newFile;
-            $data['created_by'] = session('id_pegawai');
+            $data['created_by'] = $pegawai;
             $data['created_at'] = now();
             Peraturan::create($data);
             DB::commit();

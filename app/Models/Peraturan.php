@@ -30,4 +30,14 @@ class Peraturan extends Model
     {
         return $this->belongsTo(PegawaiSimak::class, 'edited_by', 'id_pegawai');
     }
+
+    public function createdByRoot()
+    {
+        return $this->belongsTo(User::class, 'created_by', 'id_user');
+    }
+
+    public function editedByRoot()
+    {
+        return $this->belongsTo(User::class, 'edited_by', 'id_user');
+    }
 }
