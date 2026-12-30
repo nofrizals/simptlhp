@@ -22,7 +22,7 @@ class AccessLogController extends Controller
      */
     public function ajax(Request $request)
     {
-        $query = AccessLog::query()->with(['pegawai', 'unor', 'level_user'])->select(['id_session', 'id_pegawai', 'kode_unor', 'level', 'login_at', 'valid_thru', 'logout_at', 'browser', 'platform']);
+        $query = AccessLog::query()->with(['pegawai', 'pegawaiRoot', 'unor', 'level_user'])->select(['id_session', 'id_pegawai', 'kode_unor', 'level', 'login_at', 'valid_thru', 'logout_at', 'browser', 'platform']);
         if ($request->filled('start_date')) {
             $startDate = Carbon::parse($request->start_date)
                 ->startOfDay();
@@ -38,7 +38,10 @@ class AccessLogController extends Controller
         return DataTables::of($query)
             ->addIndexColumn()
             ->editColumn('nama_pegawai', function ($row) {
-                return '<span class="dark:text-white/90">' . ucwords(strtolower($row->pegawai->nama_pegawai)) ?? '-' . '</span>';
+                $nama = $row->pegawai?->nama_pegawai
+                    ?? $row->pegawaiRoot?->nama_pegawai
+                    ?? '-';
+                return '<span class="dark:text-white/90">' . ucwords(strtolower($nama)) . '</span>';
             })
             ->editColumn('kode_unor', function ($row) {
                 return '<span class="dark:text-white/90">' . ucwords(strtolower($row->unor->nama_unor)) ?? '-' . '</span>';

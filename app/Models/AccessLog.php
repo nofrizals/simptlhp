@@ -42,4 +42,9 @@ class AccessLog extends Model
     {
         return $this->belongsTo(Level::class, 'level', 'tingkatan_level')->where('id_app', 14);
     }
+
+    public function pegawaiRoot()
+    {
+        return $this->belongsTo(User::class, 'id_pegawai', 'id_pegawai');
+    }
 }
