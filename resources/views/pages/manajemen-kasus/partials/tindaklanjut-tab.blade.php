@@ -436,7 +436,7 @@
             <div class="space-y-6">
                 <div
                     class="relative overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900 p-6">
-                    <div
+                    {{-- <div
                         class="flex items-center justify-between border-b border-gray-200 px-6 py-5 dark:border-gray-800">
                         <div>
                             <h3 class="text-lg font-semibold text-gray-800 dark:text-white">
@@ -595,6 +595,237 @@
                                         </span>
                                         <span id="sisa_blud"
                                             class="text-right text-theme-sm text-gray-500 dark:text-gray-400">
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div> --}}
+                    <div class="col-span-12 xl:col-span-7">
+
+                        {{-- RINGKASAN PEMBAYARAN --}}
+                        <div class="mb-5 flex flex-col gap-1">
+                            <h3 class="text-base font-semibold text-gray-800 dark:text-white">
+                                Ringkasan Pembayaran
+                            </h3>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">
+                                Monitoring realisasi pembayaran tindak lanjut berdasarkan jenis kerugian.
+                            </p>
+                        </div>
+
+                        {{-- CARD JENIS KERUGIAN --}}
+                        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+
+                            {{-- PAJAK --}}
+                            <div
+                                class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+
+                                <div class="mb-5 flex items-center justify-between">
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="h-2.5 w-2.5 rounded-full bg-blue-500"></span>
+                                        <h4 class="text-sm font-semibold text-gray-800 dark:text-white">
+                                            Pajak
+                                        </h4>
+                                    </div>
+                                    <div
+                                        class="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600 dark:bg-blue-500/10 dark:text-blue-400">
+                                        <svg class="h-5 w-5" fill="none" stroke="currentColor"
+                                            viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+                                                d="M7 3.75h7l5 5v11.5H5V3.75h2Zm7 0v5h5M8 13h8M8 16.5h8" />
+                                        </svg>
+                                    </div>
+                                </div>
+
+                                <div class="mb-5">
+                                    <p class="mb-1 text-xs text-gray-500 dark:text-gray-400">
+                                        Nilai Rekomendasi Kerugian
+                                    </p>
+                                    <p id="nilai_rugi_pajak"
+                                        class="text-lg font-bold tracking-tight text-gray-800 dark:text-white">
+                                        Rp 0
+                                    </p>
+                                </div>
+
+                                <div class="space-y-3 border-t border-gray-100 pt-4 dark:border-gray-800">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-xs text-gray-500 dark:text-gray-400">
+                                            Sudah Dibayar
+                                        </span>
+                                        <span id="pajak_dibayar"
+                                            class="text-right text-sm font-semibold text-green-600 dark:text-green-400">
+                                            Rp 0
+                                        </span>
+                                    </div>
+
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-xs text-gray-500 dark:text-gray-400">
+                                            Sisa
+                                        </span>
+                                        <span id="sisa_pajak"
+                                            class="text-right text-sm font-semibold text-gray-800 dark:text-white">
+                                            Rp 0
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {{-- DAERAH --}}
+                            <div
+                                class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+
+                                <div class="mb-5 flex items-center justify-between">
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="h-2.5 w-2.5 rounded-full bg-teal-500"></span>
+                                        <h4 class="text-sm font-semibold text-gray-800 dark:text-white">
+                                            Daerah
+                                        </h4>
+                                    </div>
+                                    <div
+                                        class="flex h-9 w-9 items-center justify-center rounded-lg bg-teal-50 text-teal-600 dark:bg-teal-500/10 dark:text-teal-400">
+                                        <svg class="h-5 w-5" fill="none" stroke="currentColor"
+                                            viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+                                                d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-7h6v7M9 9h.01M15 9h.01" />
+                                        </svg>
+                                    </div>
+                                </div>
+
+                                <div class="mb-5">
+                                    <p class="mb-1 text-xs text-gray-500 dark:text-gray-400">
+                                        Nilai Rekomendasi Kerugian
+                                    </p>
+                                    <p id="nilai_rugi_daerah"
+                                        class="text-lg font-bold tracking-tight text-gray-800 dark:text-white">
+                                        Rp 0
+                                    </p>
+                                </div>
+
+                                <div class="space-y-3 border-t border-gray-100 pt-4 dark:border-gray-800">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-xs text-gray-500 dark:text-gray-400">
+                                            Sudah Dibayar
+                                        </span>
+                                        <span id="daerah_dibayar"
+                                            class="text-right text-sm font-semibold text-green-600 dark:text-green-400">
+                                            Rp 0
+                                        </span>
+                                    </div>
+
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-xs text-gray-500 dark:text-gray-400">
+                                            Sisa
+                                        </span>
+                                        <span id="sisa_daerah"
+                                            class="text-right text-sm font-semibold text-gray-800 dark:text-white">
+                                            Rp 0
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {{-- DESA --}}
+                            <div
+                                class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+
+                                <div class="mb-5 flex items-center justify-between">
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="h-2.5 w-2.5 rounded-full bg-amber-500"></span>
+                                        <h4 class="text-sm font-semibold text-gray-800 dark:text-white">
+                                            Desa
+                                        </h4>
+                                    </div>
+                                    <div
+                                        class="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-50 text-amber-600 dark:bg-amber-500/10 dark:text-amber-400">
+                                        <svg class="h-5 w-5" fill="none" stroke="currentColor"
+                                            viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+                                                d="M3 11.5 12 4l9 7.5M5 10v10h14V10M9 20v-6h6v6" />
+                                        </svg>
+                                    </div>
+                                </div>
+
+                                <div class="mb-5">
+                                    <p class="mb-1 text-xs text-gray-500 dark:text-gray-400">
+                                        Nilai Rekomendasi Kerugian
+                                    </p>
+                                    <p id="nilai_rugi_desa"
+                                        class="text-lg font-bold tracking-tight text-gray-800 dark:text-white">
+                                        Rp 0
+                                    </p>
+                                </div>
+
+                                <div class="space-y-3 border-t border-gray-100 pt-4 dark:border-gray-800">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-xs text-gray-500 dark:text-gray-400">
+                                            Sudah Dibayar
+                                        </span>
+                                        <span id="desa_dibayar"
+                                            class="text-right text-sm font-semibold text-green-600 dark:text-green-400">
+                                            Rp 0
+                                        </span>
+                                    </div>
+
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-xs text-gray-500 dark:text-gray-400">
+                                            Sisa
+                                        </span>
+                                        <span id="sisa_desa"
+                                            class="text-right text-sm font-semibold text-gray-800 dark:text-white">
+                                            Rp 0
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {{-- BLUD --}}
+                            <div
+                                class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+
+                                <div class="mb-5 flex items-center justify-between">
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="h-2.5 w-2.5 rounded-full bg-violet-500"></span>
+                                        <h4 class="text-sm font-semibold text-gray-800 dark:text-white">
+                                            BLUD
+                                        </h4>
+                                    </div>
+                                    <div
+                                        class="flex h-9 w-9 items-center justify-center rounded-lg bg-violet-50 text-violet-600 dark:bg-violet-500/10 dark:text-violet-400">
+                                        <svg class="h-5 w-5" fill="none" stroke="currentColor"
+                                            viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+                                                d="M3 20h18M5 20V8h14v12M8 8V5h8v3M9 12h2m2 0h2m-6 4h2m2 0h2" />
+                                        </svg>
+                                    </div>
+                                </div>
+
+                                <div class="mb-5">
+                                    <p class="mb-1 text-xs text-gray-500 dark:text-gray-400">
+                                        Nilai Rekomendasi Kerugian
+                                    </p>
+                                    <p id="nilai_rugi_blud"
+                                        class="text-lg font-bold tracking-tight text-gray-800 dark:text-white">
+                                        Rp 0
+                                    </p>
+                                </div>
+
+                                <div class="space-y-3 border-t border-gray-100 pt-4 dark:border-gray-800">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-xs text-gray-500 dark:text-gray-400">
+                                            Sudah Dibayar
+                                        </span>
+                                        <span id="blud_dibayar"
+                                            class="text-right text-sm font-semibold text-green-600 dark:text-green-400">
+                                            Rp 0
+                                        </span>
+                                    </div>
+
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-xs text-gray-500 dark:text-gray-400">
+                                            Sisa
+                                        </span>
+                                        <span id="sisa_blud"
+                                            class="text-right text-sm font-semibold text-gray-800 dark:text-white">
+                                            Rp 0
                                         </span>
                                     </div>
                                 </div>
