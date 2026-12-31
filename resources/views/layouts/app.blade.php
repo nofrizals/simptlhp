@@ -13,6 +13,39 @@
     <!-- Select2 -->
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
     <style>
+        /* Memastikan halaman dapat di-scroll secara vertikal */
+        html {
+            min-height: 100%;
+            overflow-y: auto;
+        }
+
+        body {
+            min-height: 100vh;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+
+        /* Memastikan konten utama tidak terpotong */
+        main {
+            min-height: 100vh;
+            height: auto;
+        }
+
+        /* Area tabel APBKAM */
+        .tablexls-wrapper {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: auto;
+            overflow-y: visible;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* Mencegah tabel memaksa lebar halaman */
+        .tablexls {
+            min-width: 100%;
+            border-collapse: collapse;
+        }
+
         /* === TailAdmin Pill Pagination === */
         .dataTables_paginate {
             display: flex !important;
